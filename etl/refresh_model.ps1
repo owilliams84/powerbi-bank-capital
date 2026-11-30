@@ -28,7 +28,7 @@ Write-Output "XMLA endpoint: localhost:$port"
 # ships the file as Microsoft.PowerBI.AdomdClient.dll while the types inside it are still under the
 # Microsoft.AnalysisServices.AdomdClient namespace. Older builds ship the AnalysisServices filename,
 # so both are tried.
-$pkg = (Get-AppxPackage -Name "*PowerBIDesktop*").InstallLocation
+$pkg = (Get-AppxPackage -Name "Microsoft.MicrosoftPowerBIDesktop").InstallLocation
 $adomd = @("Microsoft.PowerBI.AdomdClient.dll", "Microsoft.AnalysisServices.AdomdClient.dll") |
          ForEach-Object { Join-Path $pkg "bin\$_" } |
          Where-Object { Test-Path $_ } | Select-Object -First 1

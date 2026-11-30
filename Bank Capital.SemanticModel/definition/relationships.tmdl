@@ -13,3 +13,7 @@ relationship 'Item to Prudential'
 relationship 'Stage to Prudential'
 	fromColumn: Prudential.'Stage Key'
 	toColumn: Stage.'Stage Key'
+
+relationship 'Model Dictionary to Model Code'
+	fromColumn: 'Model Code'.Item
+	toColumn: 'Model Dictionary'.Item

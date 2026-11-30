@@ -5,7 +5,8 @@
     "pgRisk",
     "pgQuality",
     "pgProfit",
-    "pgBanks"
+    "pgBanks",
+    "pgDefinitions"
   ],
   "activePageName": "pgCapital"
 }

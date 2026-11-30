@@ -20,6 +20,9 @@ import time
 import uuid
 from pathlib import Path
 
+import milestone_dictionary
+from dictionary_config import DICTIONARY
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "Bank Capital.SemanticModel"
 DEFN = MODEL / "definition"
@@ -286,9 +289,9 @@ MEASURES = [
      f"    CALCULATE([CET1 Ratio], {PANEL}, REMOVEFILTERS('Period'), 'Period'[Period Sort] = p - 4)",
      PCT1, "Constant panel, four quarters before the last one in view."),
     ("CET1 Change on Year",
-     "VAR Earlier = [CET1 Ratio a Year Earlier]\n"
+     "VAR YearAgo = [CET1 Ratio a Year Earlier]\n"
      "RETURN\n"
-     f"    IF(NOT ISBLANK(Earlier), [CET1 Ratio (Constant Panel)] - Earlier)", "+0.0%;-0.0%;0.0%",
+     f"    IF(NOT ISBLANK(YearAgo), [CET1 Ratio (Constant Panel)] - YearAgo)", "+0.0%;-0.0%;0.0%",
      "Percentage points, constant panel."),
 
     # ---- risk-weighted assets and the output floor
@@ -550,6 +553,10 @@ def main() -> None:
     "logicalId": "{tag('platform', 'model')}"
   }}
 }}""")
+
+    # The Metric definitions page: descriptions for every measure, three calculated tables
+    # over the model's own metadata, and the page's measure table. Last, so it sees it all.
+    milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
 
     n_cols = sum(len(s["columns"]) for s in TABLES.values())
     print(f"{len(TABLES) + 1} tables, {n_cols} columns, {len(MEASURES)} measures, "

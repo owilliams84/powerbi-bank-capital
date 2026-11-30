@@ -16,6 +16,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: ff643fab-3e33-5032-8123-25d211f48430
 
+	/// Tier 1 capital net of deductions and after transitional adjustments, in EUR billions, at the last quarter in view.
 	measure 'Tier 1 Capital' =
 			VAR p = MAX('Period'[Period Sort])
 			RETURN
@@ -63,6 +64,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: c0e0ae53-a9bc-52d1-ac0f-e109e4e09880
 
+	/// Total assets on the balance sheet, in EUR billions, at the last quarter in view. The denominator of RWA Density.
 	measure 'Total Assets' =
 			VAR p = MAX('Period'[Period Sort])
 			RETURN
@@ -86,6 +88,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: dc56c25f-5614-52e6-8de0-db0475d3b394
 
+	/// Total leverage ratio exposure (transitional definition of Tier 1), in EUR billions, at the last quarter in view. The denominator of the Leverage Ratio.
 	measure 'Leverage Exposure' =
 			VAR p = MAX('Period'[Period Sort])
 			RETURN
@@ -97,6 +100,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: bb1cf564-5c7a-56c6-a294-fa91180aa561
 
+	/// Tier 1 capital on the transitional definition, as reported for the leverage ratio, in EUR billions, at the last quarter in view. The numerator of the Leverage Ratio.
 	measure 'Tier 1 for Leverage' =
 			VAR p = MAX('Period'[Period Sort])
 			RETURN
@@ -126,10 +130,12 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 9d99903f-7727-5220-a905-0ae6f7710786
 
+	/// Tier 1 Capital divided by Total Risk Exposure, summed first and divided once for whatever is in view. Not an average of the banks' reported ratios.
 	measure 'Tier 1 Ratio' = DIVIDE([Tier 1 Capital], [Total Risk Exposure])
 		formatString: 0.0%
 		lineageTag: 2b9eda38-7428-5bc2-9999-304e84a0a557
 
+	/// Own Funds divided by Total Risk Exposure, summed first and divided once for whatever is in view. Not an average of the banks' reported ratios.
 	measure 'Total Capital Ratio' = DIVIDE([Own Funds], [Total Risk Exposure])
 		formatString: 0.0%
 		lineageTag: 42c26ea7-7b81-5f38-8890-9fd339a87243
@@ -181,10 +187,12 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 06d9ed1e-4644-563c-a1de-4eae02b65b2d
 
+	/// Equal-weighted average of each bank's CET1 ratio, limited to the 101 banks that report CET1 in all twelve quarters, so the trend does not move with membership.
 	measure 'CET1 Ratio, Average of Banks (Constant Panel)' = CALCULATE([CET1 Ratio, Average of Banks], KEEPFILTERS('Bank'[In Constant Panel] = "Yes"))
 		formatString: 0.0%
 		lineageTag: eb793b08-07b1-54d0-bb55-1d41a58a7ec4
 
+	/// Leverage Ratio over the 101 banks that report CET1 in all twelve quarters, so a move between quarters is the banks moving, not the membership.
 	measure 'Leverage Ratio (Constant Panel)' = CALCULATE([Leverage Ratio], KEEPFILTERS('Bank'[In Constant Panel] = "Yes"))
 		formatString: 0.00%
 		lineageTag: 93f0e2ee-8f73-5b64-acc3-6c7fbf2f28d8
@@ -199,9 +207,9 @@ table Metrics
 
 	/// Percentage points, constant panel.
 	measure 'CET1 Change on Year' =
-			VAR Earlier = [CET1 Ratio a Year Earlier]
+			VAR YearAgo = [CET1 Ratio a Year Earlier]
 			RETURN
-			    IF(NOT ISBLANK(Earlier), [CET1 Ratio (Constant Panel)] - Earlier)
+			    IF(NOT ISBLANK(YearAgo), [CET1 Ratio (Constant Panel)] - YearAgo)
 		formatString: +0.0%;-0.0%;0.0%
 		lineageTag: 20ebadd9-ce5d-5391-b2be-599681ff13f2
 
@@ -218,6 +226,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: f4c1689e-33ac-5751-a623-5e07fba72880
 
+	/// RWA by Component for the risk types in view, divided by the same figure across all ten OV1 components. Each component's share of total risk exposure at the last quarter in view.
 	measure 'RWA Share' = DIVIDE([RWA by Component], CALCULATE([RWA by Component], REMOVEFILTERS('Item')))
 		formatString: 0.0%
 		lineageTag: df663bf6-c429-5b20-96ec-b1689424fb0e
@@ -244,6 +253,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 46eaf0ce-bd6b-50a8-9243-177b2157ce82
 
+	/// Gross carrying amount of loans and advances at amortised cost in IFRS 9 stage 2, in EUR billions, at the last quarter in view.
 	measure 'Stage 2 Loans' =
 			VAR p = MAX('Period'[Period Sort])
 			RETURN
@@ -275,6 +285,7 @@ table Metrics
 		formatString: 0.00%
 		lineageTag: 47cb5556-b416-5270-bb7f-3d1f5fbb2319
 
+	/// Stage 3 Loans divided by Gross Loans: the credit-impaired share of loans and advances at amortised cost, at the last quarter in view.
 	measure 'Stage 3 Ratio' = DIVIDE([Stage 3 Loans], [Gross Loans])
 		formatString: 0.00%
 		lineageTag: 4eec445f-3c1a-588e-aa5e-14511a138567
@@ -297,6 +308,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: 8a48232e-51f3-5d72-835c-c879682095fe
 
+	/// Interest income for the latest complete financial year in view, in EUR billions, taken from the year-to-date figure that spans four quarters. Blank when no complete year is in view.
 	measure 'Interest Income FY' =
 			VAR y = CALCULATE(MAX('Period'[Year]), 'Period'[Quarter No] = 4)
 			RETURN
@@ -309,6 +321,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 25c71da1-c0d8-5b34-ab62-2a2248bb85b2
 
+	/// Interest expenses for the latest complete financial year in view, in EUR billions, taken from the year-to-date figure that spans four quarters. Blank when no complete year is in view.
 	measure 'Interest Expense FY' =
 			VAR y = CALCULATE(MAX('Period'[Year]), 'Period'[Quarter No] = 4)
 			RETURN
@@ -321,6 +334,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 61be2520-8357-50bd-86b4-42a30df5384d
 
+	/// Interest Income FY minus Interest Expense FY, in EUR billions. Blank when no complete financial year is in view.
 	measure 'Net Interest Income FY' = [Interest Income FY] - [Interest Expense FY]
 		formatString: €#,0\b\n
 		lineageTag: 95dc1126-f3f1-5d47-b682-575cd999bac6
@@ -351,6 +365,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 83e2ed42-68e5-5137-b650-f6c60cb5dd61
 
+	/// Operating Expenses FY divided by Operating Income FY, for the latest complete financial year in view. Blank when no complete year is in view.
 	measure 'Cost to Income' = DIVIDE([Operating Expenses FY], [Operating Income FY])
 		formatString: 0.0%
 		lineageTag: 7e64370e-9e0d-52d0-9bcb-b4627b0b3da2
@@ -381,6 +396,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: be0a393b-70d0-5f78-96a8-4c29b9fbb258
 
+	/// Total Equity at the fourth quarter of the latest complete year in view, in EUR billions. The denominator of Return on Equity. Blank when no fourth quarter is in view.
 	measure 'Year-End Equity' =
 			VAR y = CALCULATE(MAX('Period'[Year]), 'Period'[Quarter No] = 4)
 			RETURN
@@ -393,6 +409,7 @@ table Metrics
 		formatString: 0.0%
 		lineageTag: e2f11c3a-8d01-5bd2-af9d-c7f61ddd6505
 
+	/// Net Interest Income FY divided by Operating Income FY: the share of full-year operating income that comes from net interest. Blank when no complete year is in view.
 	measure 'Net Interest Share' = DIVIDE([Net Interest Income FY], [Operating Income FY])
 		formatString: 0.0%
 		lineageTag: 7666b626-9f6d-5117-847d-282c66e35c79
@@ -407,6 +424,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 123d7884-5405-52ab-af32-2277aca66fbd
 
+	/// How far Profit, YTD Figures Added exceeds Profit FY, as a proportion of Profit FY. The size of the error from adding up a year's year-to-date profit figures.
 	measure 'YTD Overstatement' = DIVIDE([Profit, YTD Figures Added] - [Profit FY], [Profit FY])
 		formatString: 0%
 		lineageTag: 401f93b4-1238-5ba3-8752-c2afb011d0b4
@@ -416,6 +434,7 @@ table Metrics
 		formatString: €#,0\b\n
 		lineageTag: 5bd1a69f-f670-5a5a-b6a0-37e032712d09
 
+	/// Profit in Quarter (de-cumulated from year to date) for the 101 banks that report CET1 in all twelve quarters. Blank where a quarter's profit cannot be derived.
 	measure 'Profit in Quarter (Constant Panel)' = CALCULATE([Profit in Quarter], KEEPFILTERS('Bank'[In Constant Panel] = "Yes"))
 		formatString: €#,0\b\n
 		lineageTag: a8a5ba5d-9579-5fbb-9f1f-ddd1a9f9aee2
@@ -427,6 +446,7 @@ table Metrics
 			    LOOKUPVALUE('Period'[Quarter], 'Period'[Period Sort], p)
 		lineageTag: bbf5bc74-897d-5b5b-8612-88675cf6cf98
 
+	/// Label for the financial year the full-year measures read: "FY" and the latest year in view that has a fourth quarter, or "No complete year" when there is none.
 	measure 'Financial Year' =
 			VAR y = CALCULATE(MAX('Period'[Year]), 'Period'[Quarter No] = 4)
 			RETURN

@@ -24,7 +24,7 @@ foreach ($proc in $msmdsrv) {
 }
 if (-not $port) { throw "could not find the local XMLA port for msmdsrv.exe" }
 
-$pkg = (Get-AppxPackage -Name "*PowerBIDesktop*").InstallLocation
+$pkg = (Get-AppxPackage -Name "Microsoft.MicrosoftPowerBIDesktop").InstallLocation
 $adomd = @("Microsoft.PowerBI.AdomdClient.dll", "Microsoft.AnalysisServices.AdomdClient.dll") |
          ForEach-Object { Join-Path $pkg "bin\$_" } |
          Where-Object { Test-Path $_ } | Select-Object -First 1

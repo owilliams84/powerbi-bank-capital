@@ -1,0 +1,62 @@
+/// One row per line of every formula. Splitting the formula into rows is what lets a
+/// matrix show it as code and scroll through it. Leading indents are swapped for
+/// non-breaking spaces, which a visual would otherwise collapse.
+table 'Model Code'
+	lineageTag: 9c291350-866c-57a0-90b8-97c7d1300585
+
+	column Item
+		dataType: string
+		isHidden
+		lineageTag: 8d903967-ca9f-5835-a4b1-c99b559990c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Item]
+
+	column Line
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e2a35d0-c55e-50f3-8d01-a3dc4d3954a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Line]
+
+	column Code
+		dataType: string
+		lineageTag: 2b23c9a3-097e-51cf-a7f4-cf52cabbe72c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Code]
+
+	partition 'Model Code' = calculated
+		mode: import
+		source =
+				VAR Items =
+				    SELECTCOLUMNS(
+				        INFO.VIEW.MEASURES(),
+				        "@Item", [Name],
+				        "@Kind", "Measure",
+				        "@Folder", IF(LEN([DisplayFolder]) = 0, [Table], [DisplayFolder]),
+				        "@Description", [Description],
+				        "@Formula", [Expression],
+				        "@Category", [DataCategory],
+				        "@Token", "[" & [Name] & "]"
+				    )
+				VAR Paths =
+				    SELECTCOLUMNS(
+				        Items,
+				        "@Item", [@Item],
+				        "@Path",
+				            VAR Raw = SUBSTITUTE(SUBSTITUTE([@Formula], UNICHAR(13), ""), UNICHAR(9), "    ")
+				            VAR Body = IF(LEFT(Raw, 1) = UNICHAR(10), MID(Raw, 2, LEN(Raw)), Raw)
+				            RETURN
+				                SUBSTITUTE(SUBSTITUTE(Body, "|", UNICHAR(8214)), UNICHAR(10), "|")
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        GENERATE(Paths, GENERATESERIES(1, MAX(1, COALESCE(PATHLENGTH([@Path]), 1)))),
+				        "Item", [@Item],
+				        "Line", [Value],
+				        "Code", SUBSTITUTE(SUBSTITUTE(PATHITEM([@Path], [Value]), UNICHAR(8214), "|"), "    ", REPT(UNICHAR(160), 4))
+				    )
+
+	annotation PBI_Id = 40608267f1275edcba022ada46002255

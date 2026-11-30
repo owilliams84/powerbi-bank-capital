@@ -7,7 +7,7 @@
 #   powershell -File etl/check_tmdl.ps1
 
 $ErrorActionPreference = "Stop"
-$pkg = (Get-AppxPackage -Name "*PowerBIDesktop*").InstallLocation
+$pkg = (Get-AppxPackage -Name "Microsoft.MicrosoftPowerBIDesktop").InstallLocation
 $bin = Join-Path $pkg "bin"
 
 foreach ($d in @(
