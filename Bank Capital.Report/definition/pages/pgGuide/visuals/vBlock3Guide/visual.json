@@ -1,0 +1,267 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vBlock3Guide",
+  "position": {
+    "x": 1112,
+    "y": 140,
+    "z": 103,
+    "width": 304,
+    "height": 726,
+    "tabOrder": 103
+  },
+  "visual": {
+    "visualType": "textbox",
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3E7EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What the colours mean",
+                    "textStyle": {
+                      "fontSize": "11.0pt",
+                      "color": "#0A0917",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "4pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#111F38",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "On Capital, navy is the sector ratio, summed first and divided once; gold is the average of banks.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#111F38",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "On Asset quality, gold is stage 2 and navy stage 3.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#111F38",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Red marks the figure not to use, YTD profit added up, and the output floor in the risk-type mix.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#111F38",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Each risk type keeps its colour in every quarter: credit risk navy, operational risk gold.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#111F38",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The gold bar and icon on each headline card are labels, not a status.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#0A0917"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

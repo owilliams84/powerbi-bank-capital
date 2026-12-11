@@ -59,9 +59,13 @@ and never sums across quarters. Ratios are always numerator over denominator, su
 ```
 python etl/build_star_schema.py --source <folder with 2023/ 2024/ 2025/ from the EBA>
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
-python etl/build_report.py           # PBIR
+python etl/build_report.py           # PBIR; About and How to use pages from etl/report_help.py
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
+
+The report opens on an About page (what each page answers, the data and its coverage) and a How to
+use page (getting around, filtering and what the colours mean), ahead of Capital, Risk weights,
+Asset quality, Profitability, Banks and Definitions.
 
 Each year folder needs `tr_oth.csv`, `TR_Metadata.xlsx` and `SDD.xlsx` from the exercise's full
 database. Open `Bank Capital.pbip` in Power BI Desktop and refresh. `etl/verify_measures.py`
@@ -85,7 +89,7 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 60 measures, all with a written description (20 had none before this page). The
+- 61 measures, all with a written description (20 had none before this page). The
   build fails on a measure without one.
 - 46 calls from one measure to another, found in DAX by searching each formula for the other
   names. The same parse written independently in Python finds the same 46.

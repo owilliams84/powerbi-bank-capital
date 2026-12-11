@@ -370,6 +370,21 @@ MEASURES = [
     ("Financial Year",
      FY + "RETURN\n"
      "    IF(ISBLANK(y), \"No complete year\", \"FY \" & y)", None, None),
+
+    # ---- report helpers (hidden): a fifth element sets the display folder and hides it
+    ("About Data Coverage",
+     "VAR FirstQuarter = CALCULATE(MIN('Period'[Quarter End]), REMOVEFILTERS())\n"
+     "VAR LastQuarter = CALCULATE(MAX('Period'[Quarter End]), REMOVEFILTERS())\n"
+     "VAR BankCount = CALCULATE(DISTINCTCOUNT('Prudential'[LEI]), REMOVEFILTERS())\n"
+     "VAR LastFullYear = CALCULATE(MAX('Period'[Year]), REMOVEFILTERS(), 'Period'[Quarter No] = 4)\n"
+     "RETURN\n"
+     "    \"Supervisory returns from \" & FORMAT(FirstQuarter, \"mmm yyyy\")\n"
+     "        & \" to \" & FORMAT(LastQuarter, \"mmm yyyy\")\n"
+     "        & \" · \" & FORMAT(BankCount, \"0\") & \" banks\"\n"
+     "        & \" · latest complete year FY \" & LastFullYear", None,
+     "One line for the About page: the quarters the data covers, how many banks report in it and\n"
+     "the latest financial year with a fourth quarter. Read from the data, ignoring every filter.",
+     {"folder": "Report visuals", "hidden": True}),
 ]
 
 
@@ -445,7 +460,8 @@ def write_metrics() -> None:
                  "a table needs one. Every number on the report comes from here.", 0)
     lines.append("table Metrics")
     lines.append(f"\tlineageTag: {tag('table', 'Metrics')}")
-    for name, dax, fmt, d in MEASURES:
+    for name, dax, fmt, d, *extra in MEASURES:
+        opts = extra[0] if extra else {}
         lines.append("")
         lines += doc(d, 1)
         body = dax.split("\n")
@@ -457,6 +473,10 @@ def write_metrics() -> None:
                 lines.append(("\t\t\t" + b) if b.strip() else "\t\t\t")
         if fmt:
             lines.append(f"\t\tformatString: {fmt}")
+        if opts.get("hidden"):
+            lines.append("\t\tisHidden")
+        if opts.get("folder"):
+            lines.append(f"\t\tdisplayFolder: {opts['folder']}")
         lines.append(f"\t\tlineageTag: {tag('measure', name)}")
     lines.append("")
     lines.append("\tcolumn Column")

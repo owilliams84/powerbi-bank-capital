@@ -453,6 +453,22 @@ table Metrics
 			    IF(ISBLANK(y), "No complete year", "FY " & y)
 		lineageTag: a435b141-58f6-5ab2-ab30-56dfdc3181c4
 
+	/// One line for the About page: the quarters the data covers, how many banks report in it and
+	/// the latest financial year with a fourth quarter. Read from the data, ignoring every filter.
+	measure 'About Data Coverage' =
+			VAR FirstQuarter = CALCULATE(MIN('Period'[Quarter End]), REMOVEFILTERS())
+			VAR LastQuarter = CALCULATE(MAX('Period'[Quarter End]), REMOVEFILTERS())
+			VAR BankCount = CALCULATE(DISTINCTCOUNT('Prudential'[LEI]), REMOVEFILTERS())
+			VAR LastFullYear = CALCULATE(MAX('Period'[Year]), REMOVEFILTERS(), 'Period'[Quarter No] = 4)
+			RETURN
+			    "Supervisory returns from " & FORMAT(FirstQuarter, "mmm yyyy")
+			        & " to " & FORMAT(LastQuarter, "mmm yyyy")
+			        & " · " & FORMAT(BankCount, "0") & " banks"
+			        & " · latest complete year FY " & LastFullYear
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: b8af1cda-bd06-508a-8a14-57c884e2a831
+
 	column Column
 		dataType: string
 		isHidden
