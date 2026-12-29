@@ -110,7 +110,7 @@
                     "value": "Shows the capital, risk-weighted assets, loan quality and profit of EU banks, rebuilt from the returns they file with their supervisors.",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

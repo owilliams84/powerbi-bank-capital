@@ -38,17 +38,18 @@ CANVAS_W, CANVAS_H = 1440, 900
 # --------------------------------------------------------------------------------------------
 # Palette: milestonebi.com's own tokens.
 # --------------------------------------------------------------------------------------------
-PAPER = "#F4F6FA"
+PAPER = "#F5F5F7"
 CARD = "#FFFFFF"
-RULE = "#E3E7EF"
-INK = "#0A0917"
-BODY = "#4A5768"
-MUTED = "#667284"
-GOLD = "#C9A227"
-GOLD_TEXT = "#8A6D14"
-NAVY = "#111F38"
-SLATE = "#7C8598"
-LIGHT = "#BCC1D2"
+RULE = "#E5E5EA"
+INK = "#000000"
+BODY = "#3A3A3C"
+MUTED = "#636366"
+ACCENT = "#FF6A00"
+ACCENT_TEXT = "#C2410C"
+INK_FILL = "#000000"
+SLATE = "#8E8E93"
+LIGHT = "#C7C7CC"
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
 
@@ -333,7 +334,7 @@ def kpi_card(name: str, x: int, y: int, w: int, h: int, z: int, measures: list[d
                 "horizontalAlignment": lit("Left"),
             }, "selector": {"id": "default"}}],
             "accentBar": [{"properties": {
-                "show": lit(True), "color": colour(GOLD), "width": lit(3),
+                "show": lit(True), "color": colour(ACCENT), "width": lit(3),
             }, "selector": {"id": "default"}}],
         },
         filters=filters,
@@ -437,13 +438,13 @@ def masthead(slug: str, title: str, standfirst: str, ref: str) -> list[dict]:
         textbox(f"vBand{slug}", 0, 0, CANVAS_W, 60, 50, [
             [{"text": "", "size": 6, "color": INK}],
         ], background=INK),
-        image(f"vMark{slug}", 24, 12, 44, 38, 60, MARK_NAME),
-        textbox(f"vWordmark{slug}", 76, 15, 260, 32, 70, [
+        image(f"vMark{slug}", 24, 15, 60, 30, 60, MARK_NAME),
+        textbox(f"vWordmark{slug}", 84, 15, 260, 32, 70, [
             [{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
-             {"text": "BI", "size": 15, "color": GOLD, "bold": True}],
+             {"text": "BI", "size": 15, "color": WORDMARK, "bold": True}],
         ]),
         textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [
-            [{"text": ref, "size": 8, "color": GOLD, "bold": True, "family": "Consolas",
+            [{"text": ref, "size": 8, "color": ACCENT, "bold": True, "family": "Consolas",
               "spacing": "2px", "align": "right"}],
         ]),
         textbox(f"vTitle{slug}", 24, 74, 1000, 40, 90, [
@@ -471,9 +472,9 @@ def page(name: str, display: str) -> dict:
 
 
 RWA_COLOURS = {
-    "Credit risk": NAVY, "Counterparty credit risk": "#3D5A80", "CVA": "#98A6BD",
-    "Settlement": "#D9DEE8", "Securitisation": SLATE, "Market risk": LIGHT,
-    "Large exposures": "#E8D9A8", "Operational risk": GOLD, "Other": MUTED,
+    "Credit risk": INK_FILL, "Counterparty credit risk": MUTED, "CVA": "#AEAEB2",
+    "Settlement": "#E5E5EA", "Securitisation": SLATE, "Market risk": LIGHT,
+    "Large exposures": "#FFD3B0", "Operational risk": ACCENT, "Other": BODY,
     "Output floor": BAD,
 }
 
@@ -529,8 +530,8 @@ def page_capital() -> tuple[dict, list[dict]]:
         "the bank, and it never closes",
         sort=QUARTER_SORT,
         colours=series_colour({
-            "Metrics.CET1 Ratio (Constant Panel)": NAVY,
-            "Metrics.CET1 Ratio, Average of Banks (Constant Panel)": GOLD}),
+            "Metrics.CET1 Ratio (Constant Panel)": INK_FILL,
+            "Metrics.CET1 Ratio, Average of Banks (Constant Panel)": ACCENT}),
         show_legend=True,
     ))
 
@@ -542,8 +543,8 @@ def page_capital() -> tuple[dict, list[dict]]:
         "The largest banks run the thinnest ratios, and they hold most of the risk",
         tooltips=[m("Banks Reporting", "Banks"), m("Total Risk Exposure", "RWAs")],
         sort=sort_by(column("Bank", "Size Band"), "Ascending"),
-        colours=series_colour({"Metrics.CET1 Ratio": NAVY,
-                               "Metrics.CET1 Ratio, Average of Banks": GOLD}),
+        colours=series_colour({"Metrics.CET1 Ratio": INK_FILL,
+                               "Metrics.CET1 Ratio, Average of Banks": ACCENT}),
         show_legend=True, labels=data_labels(),
     ))
 
@@ -617,7 +618,7 @@ def page_risk() -> tuple[dict, list[dict]]:
         "Risk weight per euro of balance sheet. Internal models are what make the big banks light",
         tooltips=[m("Total Risk Exposure", "RWAs"), m("Total Assets", "Assets")],
         sort=sort_by(column("Bank", "Size Band"), "Ascending"),
-        colours=series_colour({"Metrics.RWA Density": NAVY}), labels=data_labels(),
+        colours=series_colour({"Metrics.RWA Density": INK_FILL}), labels=data_labels(),
     ))
 
     v.append(table_visual(
@@ -674,7 +675,7 @@ def page_quality() -> tuple[dict, list[dict]]:
         QUARTER_AXIS, [m("Stage 2 Ratio", "Stage 2"), m("Stage 3 Ratio", "Stage 3")],
         "Stage 2 and stage 3 as a share of gross loans, constant panel",
         sort=QUARTER_SORT,
-        colours=series_colour({"Metrics.Stage 2 Ratio": GOLD, "Metrics.Stage 3 Ratio": NAVY}),
+        colours=series_colour({"Metrics.Stage 2 Ratio": ACCENT, "Metrics.Stage 3 Ratio": INK_FILL}),
         show_legend=True, filters=[PANEL_FILTER("fPanelStages")],
     ))
 
@@ -684,7 +685,7 @@ def page_quality() -> tuple[dict, list[dict]]:
         "Stage 3 ratio by country",
         tooltips=[m("Stage 3 Coverage", "Coverage"), m("Banks Reporting", "Banks")],
         sort=sort_by(m("Stage 3 Ratio")),
-        colours=series_colour({"Metrics.Stage 3 Ratio": NAVY}),
+        colours=series_colour({"Metrics.Stage 3 Ratio": INK_FILL}),
     ))
 
     v.append(table_visual(
@@ -745,7 +746,7 @@ def page_profit() -> tuple[dict, list[dict]]:
         "Full-year profit, and what adding the quarters gives",
         "Summing a year's four reported figures counts January four times",
         sort=sort_by(column("Period", "Year"), "Ascending"),
-        colours=series_colour({"Metrics.Profit FY": NAVY,
+        colours=series_colour({"Metrics.Profit FY": INK_FILL,
                                "Metrics.Profit, YTD Figures Added": BAD}),
         show_legend=True, labels=data_labels(),
     ))
@@ -756,7 +757,7 @@ def page_profit() -> tuple[dict, list[dict]]:
         "Return on equity by financial year",
         tooltips=[m("Profit FY", "Profit"), m("Year-End Equity", "Equity")],
         sort=sort_by(column("Period", "Year"), "Ascending"),
-        colours=series_colour({"Metrics.Return on Equity": NAVY}), labels=data_labels(),
+        colours=series_colour({"Metrics.Return on Equity": INK_FILL}), labels=data_labels(),
     ))
 
     v.append(chart(
@@ -765,7 +766,7 @@ def page_profit() -> tuple[dict, list[dict]]:
         "Profit in each quarter, de-cumulated",
         "Q3 2022 holds one bank: for the rest, June 2022 is not in the file",
         sort=QUARTER_SORT,
-        colours=series_colour({"Metrics.Profit in Quarter (Constant Panel)": GOLD}),
+        colours=series_colour({"Metrics.Profit in Quarter (Constant Panel)": ACCENT}),
     ))
 
     v.append(table_visual(
@@ -850,7 +851,7 @@ def theme() -> dict:
     return {
         # Desktop caches themes by name, and the name must match the filename exactly.
         "name": THEME_NAME,
-        "dataColors": [NAVY, GOLD, SLATE, LIGHT, GOOD, BAD, GOLD_TEXT, MUTED],
+        "dataColors": [INK_FILL, ACCENT, SLATE, LIGHT, GOOD, BAD, ACCENT_TEXT, MUTED],
         "background": PAPER,
         "foreground": BODY,
         "tableAccent": INK,
@@ -952,7 +953,7 @@ QUESTIONS = {   # (question, who it is for) - kept short to fit the About cards
                 "one bank, or one country's banks"),
 }
 
-THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=NAVY, on_primary=CARD,
+THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK_FILL, on_primary=CARD,
                  soft=PAPER, good=GOOD, neutral=MUTED, bad=BAD)
 
 ABOUT = rh.ReportInfo(
@@ -991,11 +992,11 @@ ABOUT = rh.ReportInfo(
         "Trend charts use the constant panel, so a move is the banks moving, not the membership.",
     ],
     colour_notes=[
-        "On Capital, navy is the sector ratio, summed first and divided once; gold is the average of banks.",
-        "On Asset quality, gold is stage 2 and navy stage 3.",
+        "On Capital, black is the sector ratio, summed first and divided once; orange is the average of banks.",
+        "On Asset quality, orange is stage 2 and black stage 3.",
         "Red marks the figure not to use, YTD profit added up, and the output floor in the risk-type mix.",
-        "Each risk type keeps its colour in every quarter: credit risk navy, operational risk gold.",
-        "The gold bar and icon on each headline card are labels, not a status.",
+        "Each risk type keeps its colour in every quarter: credit risk black, operational risk orange.",
+        "The orange bar and icon on each headline card are labels, not a status.",
     ],
 )
 

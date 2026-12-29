@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "The data",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,7 +169,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -177,7 +177,7 @@
                     "value": "European Banking Authority, EU-wide transparency exercise, 2023, 2024 and 2025 editions: COREP and FINREP data for 129 banks.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,7 +188,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -196,7 +196,7 @@
                     "value": "Twelve quarter-ends, September 2022 to June 2025. The EBA's 'All other banks' aggregate is dropped: it is not a bank.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "Source amounts are EUR millions, shown in EUR billions. Every ratio is recomputed from its parts, summed first and divided once.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,7 +226,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -234,7 +234,7 @@
                     "value": "Capital and balance-sheet figures are stocks: read at the last quarter in view, never added across quarters.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,7 +245,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -253,7 +253,7 @@
                     "value": "The P&L is year to date. Full-year figures use each bank's four-quarter figure; 2025 has no complete year yet.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,7 +264,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -272,7 +272,7 @@
                     "value": "Trends use a constant panel: the 101 banks reporting CET1 in all twelve quarters.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

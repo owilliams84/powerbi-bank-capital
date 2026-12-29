@@ -1,41 +1,41 @@
 {
   "name": "MilestoneTheme.json",
   "dataColors": [
-    "#111F38",
-    "#C9A227",
-    "#7C8598",
-    "#BCC1D2",
+    "#000000",
+    "#FF6A00",
+    "#8E8E93",
+    "#C7C7CC",
     "#1E7A4C",
     "#B3261E",
-    "#8A6D14",
-    "#667284"
+    "#C2410C",
+    "#636366"
   ],
-  "background": "#F4F6FA",
-  "foreground": "#4A5768",
-  "tableAccent": "#0A0917",
+  "background": "#F5F5F7",
+  "foreground": "#3A3A3C",
+  "tableAccent": "#000000",
   "good": "#1E7A4C",
-  "neutral": "#667284",
+  "neutral": "#636366",
   "bad": "#B3261E",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 14,
-      "color": "#0A0917"
+      "color": "#000000"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 11,
-      "color": "#0A0917"
+      "color": "#000000"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 9,
-      "color": "#4A5768"
+      "color": "#3A3A3C"
     },
     "callout": {
       "fontFace": "Segoe UI",
       "fontSize": 20,
-      "color": "#0A0917"
+      "color": "#000000"
     }
   },
   "visualStyles": {
@@ -56,7 +56,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E3E7EF"
+                "color": "#E5E5EA"
               }
             },
             "radius": 4

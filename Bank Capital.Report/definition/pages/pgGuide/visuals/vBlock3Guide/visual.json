@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "What the colours mean",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,15 +169,15 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "On Capital, navy is the sector ratio, summed first and divided once; gold is the average of banks.",
+                    "value": "On Capital, black is the sector ratio, summed first and divided once; orange is the average of banks.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,15 +188,15 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "On Asset quality, gold is stage 2 and navy stage 3.",
+                    "value": "On Asset quality, orange is stage 2 and black stage 3.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "Red marks the figure not to use, YTD profit added up, and the output floor in the risk-type mix.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,15 +226,15 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Each risk type keeps its colour in every quarter: credit risk navy, operational risk gold.",
+                    "value": "Each risk type keeps its colour in every quarter: credit risk black, operational risk orange.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,15 +245,15 @@
                     "value": "•  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "The gold bar and icon on each headline card are labels, not a status.",
+                    "value": "The orange bar and icon on each headline card are labels, not a status.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

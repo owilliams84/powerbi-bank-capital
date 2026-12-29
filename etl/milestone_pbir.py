@@ -32,17 +32,18 @@ VERSION = "1.3.0"  # 1.3.0: drill_page, back_button, tooltip_page, set_report_to
 # --------------------------------------------------------------------------------------------
 # Tokens
 # --------------------------------------------------------------------------------------------
-PAPER = "#F4F6FA"
+PAPER = "#F5F5F7"
 CARD = "#FFFFFF"
-RULE = "#E3E7EF"
-INK = "#0A0917"
-BODY = "#4A5768"
-MUTED = "#667284"
-GOLD = "#C9A227"
-GOLD_TEXT = "#8A6D14"
-NAVY = "#111F38"
-SLATE = "#7C8598"
-LIGHT = "#BCC1D2"
+RULE = "#E5E5EA"
+INK = "#000000"
+BODY = "#3A3A3C"
+MUTED = "#636366"
+ACCENT = "#FF6A00"
+ACCENT_TEXT = "#C2410C"
+INK_FILL = "#000000"
+SLATE = "#8E8E93"
+LIGHT = "#C7C7CC"
+WORDMARK = "#999AA1"   # the "BI" in the wordmark; the logo's dot is the only gold left
 GOOD = "#1E7A4C"
 BAD = "#B3261E"
 
@@ -265,10 +266,10 @@ def masthead(slug: str, title: str, ref: str, title_width: int = 700) -> list[di
     """Brand band, mark, wordmark, page ref and page title. Visual names end in `slug`."""
     return [
         textbox(f"vBand{slug}", 0, 0, CANVAS_W, 60, 50, [[{"text": "", "size": 6, "color": INK}]], background=INK),
-        mark(f"vMark{slug}", 24, 12, 44, 38, 60),
-        textbox(f"vWordmark{slug}", 76, 15, 260, 32, 70, [[{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
-                                                          {"text": "BI", "size": 15, "color": GOLD, "bold": True}]]),
-        textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [[{"text": ref, "size": 8, "color": GOLD, "bold": True,
+        mark(f"vMark{slug}", 24, 15, 60, 30, 60),
+        textbox(f"vWordmark{slug}", 84, 15, 260, 32, 70, [[{"text": "Milestone ", "size": 15, "color": CARD, "bold": True},
+                                                          {"text": "BI", "size": 15, "color": WORDMARK, "bold": True}]]),
+        textbox(f"vRef{slug}", 1016, 22, 400, 22, 80, [[{"text": ref, "size": 8, "color": ACCENT, "bold": True,
                                                          "family": "Consolas", "spacing": "2px", "align": "right"}]]),
         textbox(f"vTitle{slug}", 24, 74, title_width, 40, 90, [[{"text": title, "size": 22,
                                                                  "color": INK, "bold": True}]]),
@@ -278,7 +279,7 @@ def masthead(slug: str, title: str, ref: str, title_width: int = 700) -> list[di
 def dynamic_text(name, x, y, w, h, z, text: dict, size=10.0, color=BODY, align="left") -> dict:
     """Text from a measure (pass Fields.expr(...)). A textbox cannot bind a field, so this is a
     shape whose container title is the measure. The fill must be transparent bare AND on the
-    default selector - with only show=false the theme painted a navy bar under the text."""
+    default selector - with only show=false the theme painted a black bar under the text."""
     container = no_chrome()
     container["title"] = obj(show=lit(True), text=text, fontSize=lit(size), fontColor=colour(color),
                              bold=lit(False), titleWrap=lit(True), alignment=lit(align))
@@ -485,10 +486,10 @@ def drill_page(name: str, display: str, fields: list[tuple[str, str, object]], *
 
 def back_button(name, x, y, w, h, z, *, text: str = "‹  Back", fill: str | None = None,
                 text_colour: str | None = None, outline: str | None = None) -> dict:
-    """Back to the page a drill-through came from: white text on ink with a gold edge by
+    """Back to the page a drill-through came from: white text on ink with an orange edge by
     default. Ctrl+click in Desktop's edit mode, plain click in the Service."""
     node = action_button(name, x, y, w, h, z, text, None, fill=fill or INK,
-                         text_colour=text_colour or CARD, outline=outline or GOLD)
+                         text_colour=text_colour or CARD, outline=outline or ACCENT)
     node["visual"]["visualContainerObjects"]["visualLink"] = obj(show=lit(True), type=lit("Back"))
     return node
 
@@ -585,8 +586,8 @@ def escape_xml(expr: str) -> str:
     return f'SUBSTITUTE(SUBSTITUTE({expr}, "&", "&amp;"), "<", "&lt;")'
 
 
-def ring(cx: int, cy: int, r: int, share: str, fill: str = NAVY, over: str | None = None) -> str:
-    """SVG ring gauge: grey track, `share` (0-1) in `fill`, optional `over` share in gold."""
+def ring(cx: int, cy: int, r: int, share: str, fill: str = INK_FILL, over: str | None = None) -> str:
+    """SVG ring gauge: grey track, `share` (0-1) in `fill`, optional `over` share in orange."""
     def arc(s: str, col: str) -> str:
         return (
             f'IF({s} > 0, "<path d=\'M{cx},{cy - r} A{r},{r} 0 " & IF({s} > 0.5, "1", "0") & " 1 " & '
@@ -596,7 +597,7 @@ def ring(cx: int, cy: int, r: int, share: str, fill: str = NAVY, over: str | Non
         )
     out = f'"<circle cx=\'{cx}\' cy=\'{cy}\' r=\'{r}\' stroke=\'{RULE}\' stroke-width=\'7\' fill=\'none\'/>" & {arc(share, fill)}'
     if over:
-        out += f" & {arc(over, GOLD)}"
+        out += f" & {arc(over, ACCENT)}"
     return out
 
 
@@ -615,7 +616,7 @@ def card(label: str, value: str, note: str, row1: tuple, row2: tuple, graphic: s
                 f'<text x=\'320\' y=\'{y}\' font-size=\'11.5\' font-weight=\'600\' text-anchor=\'end\' fill=\'" & {r[2]} & "\'>" & {r[1]} & "</text>"')
     return "\n".join([
         f'"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'336\' height=\'140\' viewBox=\'0 0 336 140\' font-family=\'Segoe UI, sans-serif\'>"',
-        f'& "<rect x=\'0.5\' y=\'0.5\' width=\'335\' height=\'139\' rx=\'4\' fill=\'#FFFFFF\' stroke=\'{RULE}\'/><rect width=\'3\' height=\'140\' fill=\'{GOLD}\'/>"',
+        f'& "<rect x=\'0.5\' y=\'0.5\' width=\'335\' height=\'139\' rx=\'4\' fill=\'#FFFFFF\' stroke=\'{RULE}\'/><rect width=\'3\' height=\'140\' fill=\'{ACCENT}\'/>"',
         f'& "<text x=\'16\' y=\'24\' font-size=\'11\' font-weight=\'700\' fill=\'{MUTED}\' letter-spacing=\'0.4\'>" & {label} & "</text>"',
         *([f'& "<g transform=\'translate(16 33) scale(0.625)\'>{milestone_icons.markup(icon)}</g>"'] if icon else []),
         f'& "<text x=\'{value_x}\' y=\'58\' font-size=\'28\' font-weight=\'700\' fill=\'{INK}\'>" & {value} & "</text>"',

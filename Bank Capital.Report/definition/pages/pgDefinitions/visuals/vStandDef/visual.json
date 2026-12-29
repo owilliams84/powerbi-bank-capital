@@ -110,7 +110,7 @@
                     "value": "Every measure behind this report: what it means, how it is calculated and what depends on it. The page reads the model's own metadata, so it cannot drift from the formulas.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
