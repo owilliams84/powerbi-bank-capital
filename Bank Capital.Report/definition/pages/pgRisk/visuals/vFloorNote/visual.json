@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "The output floor, in its first year",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -158,7 +158,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -169,7 +169,7 @@
                     "value": "CRR3 puts a floor under internally modelled risk weights: from 2025 a bank's RWAs cannot fall below 50% of the standardised figure, rising to 72.5% by 2030.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -180,7 +180,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -191,7 +191,7 @@
                     "value": "The 2025 exercise publishes RWAs before and after the floor. At the 50% starting level it binds on one bank, and the sector-wide cost is a rounding error.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -202,7 +202,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "4pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]
@@ -213,7 +213,7 @@
                     "value": "The floor is phased so that it bites later. Density is the column to watch: the banks with the lightest risk weights are where it will land.",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

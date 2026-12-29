@@ -110,7 +110,7 @@
                     "value": "Risk-weighted assets by risk type, from the OV1 template. The ten top-level lines reconcile to the reported total for every bank in every quarter. 2025 brings the CRR3 output floor, and with it a pre-floor ratio to compare against.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

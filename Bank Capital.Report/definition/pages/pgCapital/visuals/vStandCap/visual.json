@@ -110,7 +110,7 @@
                     "value": "129 banks from three EBA transparency exercises, drawn from the COREP and FINREP returns they file with their supervisors. Every ratio is recomputed from capital and risk exposure, summed first and divided once. Stocks are read at the quarter selected.",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4A5768"
+                      "color": "#3A3A3C"
                     }
                   }
                 ]

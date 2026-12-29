@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vWordmarkRwa",
   "position": {
-    "x": 76,
+    "x": 84,
     "y": 15,
     "z": 70,
     "width": 260,
@@ -118,7 +118,7 @@
                     "value": "BI",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#C9A227",
+                      "color": "#999AA1",
                       "fontWeight": "bold"
                     }
                   }

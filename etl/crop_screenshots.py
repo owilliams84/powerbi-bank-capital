@@ -1,9 +1,12 @@
 """Crop Desktop's page captures to the report canvas.
 
 `powerbi-desktop screenshot` returns the whole Desktop window - ribbon, filter pane and all.
-Every page here opens with the navy brand band across the full canvas width, which makes the
+Every page here opens with the black brand band across the full canvas width, which makes the
 canvas easy to find: the first row with a long run of band-coloured pixels is the top edge, the
 run's extent is the width, and the height follows from the 1440 x 900 canvas.
+
+Black is also a colour Desktop's own dark theme can use, so a run only counts as the band if the
+page background starts where the band should end, 60 canvas pixels down.
 
     python etl/crop_screenshots.py [--site <path to assets/work/bank-capital.png>]
 
@@ -19,13 +22,27 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "screenshots"
-BAND = (0x0A, 0x09, 0x17)
-PAGES = {"pgCapital": "capital", "pgRisk": "risk-weights", "pgQuality": "asset-quality",
+BAND = (0, 0, 0)
+PAPER = (0xF5, 0xF5, 0xF7)
+BAND_H = 60  # canvas pixels
+PAGES = {"pgDefinitions": "definitions", "pgCapital": "capital", "pgRisk": "risk-weights", "pgQuality": "asset-quality",
          "pgProfit": "profitability", "pgBanks": "banks"}
 
 # The capital page carries the report's argument - the sector ratio against the average of
 # banks - so it is what the site's work card shows.
 SITE_PAGE = "capital"
+
+
+def is_band(px, left: int, right: int, y: int, h: int) -> bool:
+    """True when the page background sits just under where a band starting at row y would end, and
+    the band is still there just above it. The points miss the menu down the left, which is black too."""
+    scale = (right - left) / 1440
+    above, below = y + round((BAND_H - 5) * scale), y + round((BAND_H + 5) * scale)
+    if below >= h:
+        return False
+    xs = [left + round(c * scale) for c in (240, 480, 720, 960, 1434)]
+    return (all(abs(px[x, above][i] - BAND[i]) <= 6 for x in xs for i in range(3))
+            and all(abs(px[x, below][i] - PAPER[i]) <= 6 for x in xs for i in range(3)))
 
 
 def find_canvas(im: Image.Image) -> tuple[int, int, int, int]:
@@ -43,7 +60,7 @@ def find_canvas(im: Image.Image) -> tuple[int, int, int, int]:
                 run_start = None
         if run_start is not None and w - run_start > best[0]:
             best = (w - run_start, run_start, w)
-        if best[0] > w * 0.6:
+        if best[0] > w * 0.6 and is_band(px, best[1], best[2], y, h):
             left, right = best[1], best[2]
             width = right - left
             return left, y, right, y + round(width * 900 / 1440)

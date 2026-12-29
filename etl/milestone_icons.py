@@ -1,7 +1,7 @@
 """Milestone BI icon set: outline icons for KPI tiles, in the house palette.
 
 Every icon is drawn on a 48-unit grid with a 2.8 stroke and round joins, as two groups: the line
-work in navy, and the one part that carries the meaning in gold. Nothing else is coloured, so a
+work in black, and the one part that carries the meaning in orange. Nothing else is coloured, so a
 strip of five reads as one family and never competes with the green and red that mean better or
 worse. Markup uses single quotes only, so the same text can sit in an SVG file, in HTML, or
 inside a DAX string that builds an SVG measure.
@@ -21,8 +21,8 @@ from __future__ import annotations
 
 VERSION = "1.1.0"  # 1.1.0: card_images sizes the icon from the strip width
 
-NAVY = "#111F38"
-GOLD = "#C9A227"
+INK_FILL = "#000000"
+ACCENT = "#FF6A00"
 
 _DOLLAR = ("<path d='M3.4 -2.6c-.6-1.2-1.8-1.9-3.4-1.9-2 0-3.4 1-3.4 2.4 0 3.3 6.8 1.5 6.8 4.9 0 1.5-1.4 2.5-3.4 2.5"
            "-1.7 0-3-.8-3.6-2'/><path d='M0 -6.4v12.8'/>")
@@ -44,7 +44,7 @@ def _person(x: float, y: float, r: float = 6.5, w: float = 22, h: float = 13, b:
     return f"<circle cx='{x}' cy='{y}' r='{r}'/><path d='M{x - w / 2} {b}c0-{h} {w}-{h} {w} 0'/>"
 
 
-# name: (navy line work, gold accent)
+# name: (black line work, orange accent)
 ICONS: dict[str, tuple[str, str]] = {
     # ---- money ---------------------------------------------------------------------------
     "coin": (_RING, _dollar(24, 24, 1.7)),
@@ -99,7 +99,7 @@ ICONS: dict[str, tuple[str, str]] = {
     "trend-up": (_AXES, "<path d='M12 34l10-11 6 5 12-14M31 14h9v9'/>"),
     "trend-down": (_AXES, "<path d='M12 14l10 11 6-5 12 14M40 25v9h-9'/>"),
     "target": ("<circle cx='21' cy='27' r='17'/><circle cx='21' cy='27' r='10'/><path d='M21 27L40 8M35 5.5v7.5h7.5'/>",
-               "<circle cx='21' cy='27' r='3.2' fill='#C9A227'/>"),
+               "<circle cx='21' cy='27' r='3.2' fill='#FF6A00'/>"),
     "floor": ("<path d='M5 41h38M5 41l5 4M15 41l5 4M25 41l5 4M35 41l5 4'/>", "<path d='M24 6v24M15 22l9 9 9-9'/>"),
     "umbrella": ("<path d='M4 25a20 20 0 0 1 40 0z'/>", "<path d='M24 25v13a4.5 4.5 0 0 0 9 0M24 5V3'/>"),
     # ---- risk and records ----------------------------------------------------------------
@@ -116,14 +116,14 @@ ICONS: dict[str, tuple[str, str]] = {
 }
 
 
-def markup(name: str, stroke: str = NAVY, accent: str = GOLD) -> str:
+def markup(name: str, stroke: str = INK_FILL, accent: str = ACCENT) -> str:
     """The icon's two groups, ready to sit inside any <svg> or a translated, scaled <g>."""
     lines, mark = ICONS[name]
     return (f"<g fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'>"
             f"<g stroke='{stroke}'>{lines}</g><g stroke='{accent}'>{mark}</g></g>")
 
 
-def svg_file(name: str, stroke: str = NAVY, accent: str = GOLD) -> str:
+def svg_file(name: str, stroke: str = INK_FILL, accent: str = ACCENT) -> str:
     return f"<svg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'>{markup(name, stroke, accent)}</svg>\n"
 
 

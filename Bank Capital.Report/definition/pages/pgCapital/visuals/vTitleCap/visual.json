@@ -110,7 +110,7 @@
                     "value": "EU bank capital, September 2022 to June 2025",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }

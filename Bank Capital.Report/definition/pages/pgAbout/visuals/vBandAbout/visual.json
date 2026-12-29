@@ -74,7 +74,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A0917'"
+                      "Value": "'#000000'"
                     }
                   }
                 }
@@ -128,7 +128,7 @@
                     "value": "",
                     "textStyle": {
                       "fontSize": "6pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
