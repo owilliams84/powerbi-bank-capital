@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vHighMotion",
+  "position": {
+    "x": 493,
+    "y": 656,
+    "z": 320,
+    "width": 454,
+    "height": 196,
+    "tabOrder": 320
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Average Metrics"
+                    }
+                  },
+                  "Property": "Average High HTML"
+                }
+              },
+              "queryRef": "Average Metrics.Average High HTML",
+              "nativeQueryRef": "Average High HTML"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #3A3A3C; } h1, h2, p { margin: 0; } h1 { font-size: 28px; line-height: 1.25; font-weight: 600; color: #000000; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { position: relative; padding: 12px 18px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #000000; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #636366; } .row { display: flex; align-items: center; height: 27px; font-size: 14px; } .row span { flex: 1; } .row span i { display: block; height: 14px; background: #C7C7CC; } .row b { text-align: right; font-weight: 600; color: #000000; } .b { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-radius: 50%; background: #8E8E93; color: #FFFFFF; font-size: 11px; line-height: 1.1; font-weight: 600; font-style: normal; } .big { background: #000000; } .risk .b { width: calc(var(--r) * 2px); height: calc(var(--r) * 2px); margin: calc(var(--r) * -1px); top: calc(268px + var(--k) * 1px); animation: weigh 1.5s cubic-bezier(.4,0,.2,1) 1.6s backwards; } .equal .b { width: 14px; height: 14px; margin: -7px; top: calc(268px + var(--e) * 1px); font-size: 0; animation: level 1.5s cubic-bezier(.4,0,.2,1) 1.6s backwards; } @keyframes weigh { from { transform: translateY(calc((var(--e) - var(--k)) * 1px)) scale(calc(7 / var(--r))); } } @keyframes level { from { transform: translateY(calc((var(--k) - var(--e)) * 1px)) scale(calc(var(--r) / 7)); } } @keyframes slide { from { transform: translateX(calc(var(--d) * 1px)); } } @keyframes show { from { opacity: 0; } } .base { position: absolute; left: 18px; right: 18px; top: 428px; height: 1px; background: #C7C7CC; } .tick { position: absolute; top: 434px; width: 60px; margin-left: -30px; text-align: center; font-size: 13px; color: #636366; } .was { position: absolute; top: 118px; height: 310px; border-left: 2px dashed #8E8E93; padding-left: 8px; white-space: nowrap; font-size: 13px; line-height: 16px; color: #636366; } .was span { position: relative; top: -4px; } .now { position: absolute; top: 74px; height: 354px; width: 3px; background: #FF6A00; animation: slide 1.5s cubic-bezier(.4,0,.2,1) 1.6s backwards; } .now div { position: absolute; left: 12px; top: 0; display: flex; gap: 8px; white-space: nowrap; font-size: 13px; line-height: 16px; animation: show .4s 1.6s backwards; } .now b { font-size: 28px; line-height: 32px; font-weight: 600; color: #000000; } .off { position: absolute; right: 18px; top: 372px; width: 230px; font-size: 13px; line-height: 1.4; text-align: right; color: #636366; } .size .row div { width: 130px; } .size .row b { width: 56px; } .size .row i { background: #8E8E93; } .size .row .s1 { background: #000000; } .high .row div { width: 140px; } .high .row b { width: 52px; } .high .row i { background: #FF6A00; } svg { display: block; } polyline { fill: none; stroke-width: 2.5; } text { font-size: 12px; fill: #636366; } .av { stroke: #FF6A00; } .se { stroke: #000000; } .avn { font-size: 13px; font-weight: 600; fill: #8A2E08; } .sen { font-size: 13px; font-weight: 600; fill: #000000; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "contentFormatting": [
+        {
+          "properties": {
+            "noDataMessage": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No banks reported in this quarter.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E5EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The banks with the highest ratios, and the average without them'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

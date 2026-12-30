@@ -19,9 +19,11 @@ import sys
 import time
 from pathlib import Path
 
+import average_page
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
+import milestone_html
 import milestone_icons
 import milestone_pbir as mp
 import report_help as rh
@@ -938,6 +940,10 @@ HOW_TO = {
         "The table lists every bank, largest first. Scroll for more.",
         "P&L columns are the latest complete financial year in view.",
     ],
+    average_page.PAGE_NAME: [
+        "Use the two buttons to count each bank once or weight by risk; the circles move each time.",
+        "Pick a quarter top right. Point at a circle for the bank's name and ratio.",
+    ],
 }
 
 QUESTIONS = {   # (question, who it is for) - kept short to fit the About cards
@@ -951,6 +957,8 @@ QUESTIONS = {   # (question, who it is for) - kept short to fit the About cards
                  "full-year profit, returns and costs"),
     "pgBanks": ("How does each bank compare at a quarter?",
                 "one bank, or one country's banks"),
+    average_page.PAGE_NAME: ("Why is the average of banks not the sector's ratio?",
+                             "anyone new to the report"),
 }
 
 THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK_FILL, on_primary=CARD,
@@ -1041,7 +1049,9 @@ def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[di
             continue
         question, audience = QUESTIONS[pg["name"]]
         pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=f"{len(pages) + 1:02d}",
-                                 question=question, audience=audience, visuals=visual_titles(visuals),
+                                 question=question, audience=audience,
+                                 visuals=average_page.VISUALS if pg["name"] == average_page.PAGE_NAME
+                                 else visual_titles(visuals),
                                  how_to=HOW_TO[pg["name"]]))
     measures = rh.measure_docs(ROOT / f"{NAME}.SemanticModel" / "definition" / "tables" / "Metrics.tmdl")
     about = rh.about_page(mp, THEME, help_masthead, "pgAbout", "pgGuide", ABOUT, pages,
@@ -1059,7 +1069,8 @@ def main() -> None:
     if PAGES.exists():
         rmtree_retry(PAGES)
 
-    builders = [page_capital, page_risk, page_quality, page_profit, page_banks, page_definitions]
+    builders = [page_capital, page_risk, page_quality, page_profit, page_banks,
+                lambda: average_page.build(masthead, slicer), page_definitions]
     order: list[str] = []
     total_visuals = 0
 
@@ -1120,6 +1131,8 @@ def main() -> None:
             "section": [{"properties": {"verticalAlignment": lit("Top")}}],
             "outspacePane": [{"properties": {"expanded": lit(False)}}],
         },
+        # The AppSource visual page 06 uses. Desktop and the Service download it when the report opens.
+        "publicCustomVisuals": [milestone_html.HTML_VISUAL],
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_NAME, "path": THEME_NAME, "type": "CustomTheme"},

@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 726,
+    "height": 736,
     "tabOrder": 102
   },
   "visual": {
@@ -545,6 +545,67 @@
                   },
                   {
                     "value": "P&L columns are the latest complete financial year in view.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "3pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "06  The average in motion",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Use the two buttons to count each bank once or weight by risk; the circles move each time.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Pick a quarter top right. Point at a circle for the bank's name and ratio.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

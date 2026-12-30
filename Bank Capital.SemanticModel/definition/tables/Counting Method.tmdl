@@ -1,0 +1,28 @@
+/// The two buttons on page 06. No relationships.
+table 'Counting Method'
+	lineageTag: e3e67395-8cd4-52f6-9a73-ae3d1d8fdc38
+
+	column Method
+		dataType: string
+		lineageTag: d16a2e33-580b-5d99-91c7-f24a7825653a
+		summarizeBy: none
+		sourceColumn: Method
+		sortByColumn: 'Method Order'
+
+	column 'Method Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2dd42ed9-ec08-5cc8-a5f3-f74aa9222cc8
+		summarizeBy: none
+		sourceColumn: Method Order
+
+	partition 'Counting Method' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Method = text, #"Method Order" = Int64.Type], {{"Count each bank once", 1}, {"Weight by risk", 2}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
