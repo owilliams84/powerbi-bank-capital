@@ -41,6 +41,28 @@ pull request.
 The ten top-level lines of the OV1 template, including the 2025 output-floor adjustment,
 reconcile to each bank's reported total risk exposure in every quarter to within €0.001m.
 
+## Page 06: the average in motion
+
+Page 01's point, shown as movement. Every bank is a circle on a line of capital ratios. Count each
+bank once and the average is 22.7%; weight by risk and the circles take the size of the
+risk-weighted assets they carry, the marker slides, and the sector's ratio is 16.2%. No bank moves
+sideways: only what counts changes. Two buttons switch between the views.
+
+- **Drawn by [HTML Content Secure](https://html-content.com/)**, a free AppSource visual certified
+  by Microsoft. It runs no scripts and loads nothing from outside. The movement is CSS. Desktop
+  downloads the visual when the report opens, so the first open needs an internet connection.
+- **The finished chart is the default.** The animation only says where things start, so a computer
+  set to reduce motion shows the end state straight away.
+- **Where the circles sit is worked out in Python** (`etl/average_layout.py`), because packing them
+  needs each one to know about the others. The model keeps the positions in a small hidden table,
+  `Bubble Layout`; every ratio and size is measured. Run the layout again if the data changes.
+- **Banks above 45% are listed, not drawn.** There are two or three each quarter.
+- **What it gives up.** It does not sort, export or cross-filter, and an exported page may catch the
+  circles before they settle. Page 01 has the same ratios in native visuals.
+
+`etl/average_preview.py` works out every figure in pandas, draws the page without Power BI and
+writes `etl/checks/verify_average.dax`: 57 checks that the model returns exactly that HTML.
+
 ## Model
 
 | Table | Grain | Rows |
@@ -50,6 +72,7 @@ reconcile to each bank's reported total risk exposure in every quarter to within
 | `Period` | quarter-end | 12 |
 | `Item` | supervisory line item, keyed on the 2025 code | 158 |
 | `Stage` | IFRS 9 stage | 4 |
+| `Bubble Layout` | bank x quarter, hidden; where page 06 draws each circle | 1,389 |
 
 Balance-sheet and capital figures are stocks: every such measure reads the last quarter in view
 and never sums across quarters. Ratios are always numerator over denominator, summed first.
@@ -58,14 +81,16 @@ and never sums across quarters. Ratios are always numerator over denominator, su
 
 ```
 python etl/build_star_schema.py --source <folder with 2023/ 2024/ 2025/ from the EBA>
+python etl/average_layout.py         # page 06: where the circles sit
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
 python etl/build_report.py           # PBIR; About and How to use pages from etl/report_help.py
+python etl/average_preview.py        # page 06: check its HTML, write its DAX checks
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
 
 The report opens on an About page (what each page answers, the data and its coverage) and a How to
 use page (getting around, filtering and what the colours mean), ahead of Capital, Risk weights,
-Asset quality, Profitability, Banks and Definitions.
+Asset quality, Profitability, Banks, The average in motion and Definitions.
 
 Each year folder needs `tr_oth.csv`, `TR_Metadata.xlsx` and `SDD.xlsx` from the exercise's full
 database. Open `Bank Capital.pbip` in Power BI Desktop and refresh. `etl/verify_measures.py`
@@ -89,10 +114,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 61 measures, all with a written description (20 had none before this page). The
+- 66 measures, all with a written description (20 had none before this page). The
   build fails on a measure without one.
-- 46 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 46.
+- 59 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 59.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 

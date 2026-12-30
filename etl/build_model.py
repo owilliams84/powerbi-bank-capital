@@ -20,6 +20,7 @@ import time
 import uuid
 from pathlib import Path
 
+import average_model
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -573,6 +574,9 @@ def main() -> None:
     "logicalId": "{tag('platform', 'model')}"
   }}
 }}""")
+
+    # Page 06, The Average in Motion: its measures, its two buttons and where its circles sit.
+    average_model.install_model(DEFN, lambda *p: tag("average", *p))
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.
