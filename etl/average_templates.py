@@ -73,7 +73,7 @@ T = {
              "from {all} to {rest}</p>{rows}</div>"),
     "highrow": "<div class='row'><div>{name}</div><span><i style='width:{w}%'></i></span><b>{ratio}</b></div>",
     "trend": ("<div class='panel'><h2>The gap has never closed</h2><p class='note'>{n} banks present throughout, {first} to "
-              "{last}</p><svg width='420' height='122' viewBox='0 0 420 122' role='img' aria-label='Average of banks {a0} to "
+              "{last}</p><svg width='420' height='112' viewBox='0 0 420 112' role='img' aria-label='Average of banks {a0} to "
               "{a1}, sector {s0} to {s1}'><polyline class='av' points='{avline}'></polyline><polyline class='se' "
               "points='{seline}'></polyline><text class='avn' x='352' y='{ay}'>{a1}</text><text x='352' y='{ay2}'>average</text>"
               "<text class='sen' x='352' y='{sy}'>{s1}</text><text x='352' y='{sy2}'>sector</text></svg></div>"),
