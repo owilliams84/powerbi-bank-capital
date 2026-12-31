@@ -17,6 +17,7 @@ ref table Stage
 ref table Prudential
 ref table Metrics
 ref table 'Average Metrics'
+ref table 'Panel Metrics'
 ref table 'Counting Method'
 ref table 'Bubble Layout'
 ref table 'Model Dictionary'

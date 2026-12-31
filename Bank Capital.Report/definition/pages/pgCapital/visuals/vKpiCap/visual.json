@@ -6,560 +6,70 @@
     "y": 176,
     "z": 500,
     "width": 1392,
-    "height": 92,
+    "height": 172,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
     "query": {
       "queryState": {
-        "Data": {
+        "content": {
           "projections": [
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Metrics"
+                      "Entity": "Panel Metrics"
                     }
                   },
-                  "Property": "CET1 Ratio"
+                  "Property": "Capital Cards HTML"
                 }
               },
-              "queryRef": "Metrics.CET1 Ratio",
-              "nativeQueryRef": "CET1 Ratio",
-              "displayName": "CET1 ratio, sector"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "CET1 Ratio, Average of Banks"
-                }
-              },
-              "queryRef": "Metrics.CET1 Ratio, Average of Banks",
-              "nativeQueryRef": "CET1 Ratio, Average of Banks",
-              "displayName": "CET1, average of banks"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "CET1 Ratio, Median of Banks"
-                }
-              },
-              "queryRef": "Metrics.CET1 Ratio, Median of Banks",
-              "nativeQueryRef": "CET1 Ratio, Median of Banks",
-              "displayName": "CET1, median bank"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "Total Capital Ratio"
-                }
-              },
-              "queryRef": "Metrics.Total Capital Ratio",
-              "nativeQueryRef": "Total Capital Ratio",
-              "displayName": "Total capital ratio"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "Leverage Ratio"
-                }
-              },
-              "queryRef": "Metrics.Leverage Ratio",
-              "nativeQueryRef": "Leverage Ratio",
-              "displayName": "Leverage ratio"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Metrics"
-                    }
-                  },
-                  "Property": "CET1 Capital"
-                }
-              },
-              "queryRef": "Metrics.CET1 Capital",
-              "nativeQueryRef": "CET1 Capital",
-              "displayName": "CET1 capital"
+              "queryRef": "Panel Metrics.Capital Cards HTML",
+              "nativeQueryRef": "Capital Cards HTML"
             }
           ]
         }
       }
     },
     "objects": {
-      "general": [
-        {
-          "properties": {}
-        }
-      ],
-      "value": [
+      "stylesheet": [
         {
           "properties": {
-            "fontSize": {
+            "stylesheet": {
               "expr": {
                 "Literal": {
-                  "Value": "17.0D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Left'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "'1'"
+                  "Value": "'* { box-sizing: border-box; } #htmlContent { font-family: \"Segoe UI\", sans-serif; color: #3A3A3C; } h1, h2, p { margin: 0; } h1 { font-size: 28px; line-height: 1.25; font-weight: 600; color: #000000; } .sub { margin-top: 4px; font-size: 15px; line-height: 1.4; } .panel { position: relative; padding: 12px 18px; } h2 { font-size: 17px; line-height: 1.35; font-weight: 600; color: #000000; } .note { margin: 1px 0 8px; font-size: 13px; line-height: 1.4; color: #636366; } .row { display: flex; align-items: center; height: 27px; font-size: 14px; } .row span { flex: 1; } .row span i { display: block; height: 14px; background: #C7C7CC; } .row b { text-align: right; font-weight: 600; color: #000000; } .kpis { display: flex; gap: 18px; } .kpi { flex: 1; min-width: 0; border-top: 3px solid #000000; padding-top: 6px; } .kn { font-size: 13px; line-height: 1.3; color: #636366; white-space: nowrap; } .kv { font-size: 28px; line-height: 1.2; font-weight: 600; color: #000000; } .good, .bad, .same { font-size: 13px; line-height: 1.35; font-weight: 600; white-space: nowrap; } .good { color: #1E7A4C; } .bad { color: #B3261E; } .same { color: #3A3A3C; } .kpi p span { font-weight: 400; color: #636366; } .sp { position: relative; margin-top: 4px; height: 48px; overflow: hidden; } .veil { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #FFFFFF; transform: translateX(100%); animation: wipe 1.4s ease-out backwards; } @keyframes wipe { from { transform: translateX(0); } } polyline { fill: none; } .py { stroke: #C7C7CC; stroke-width: 2; } .cy { stroke: #FF6A00; stroke-width: 2.5; } .panel .key { margin: 0; font-size: 12px; } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }'"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
-      "label": [
+      "contentFormatting": [
         {
           "properties": {
-            "show": {
+            "noDataMessage": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'No bank matches these choices.'"
                 }
               }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#636366'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
+            }
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'belowValue'"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Left'"
-                }
-              }
             }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "accentBar": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FF6A00'"
-                    }
-                  }
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "3L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "image": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Left'"
-                }
-              }
-            },
-            "fit": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fit'"
-                }
-              }
-            },
-            "fixedSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "size": {
-              "expr": {
-                "Literal": {
-                  "Value": "30L"
-                }
-              }
-            },
-            "imageAreaSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "16L"
-                }
-              }
-            },
-            "padding": {
-              "expr": {
-                "Literal": {
-                  "Value": "6L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconShieldCheck.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconShieldCheck.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.CET1 Ratio"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconBarsLine.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconBarsLine.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.CET1 Ratio, Average of Banks"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconBars.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconBars.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.CET1 Ratio, Median of Banks"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconLayers.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconLayers.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.Total Capital Ratio"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconGauge.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconGauge.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.Leverage Ratio"
-          }
-        },
-        {
-          "properties": {
-            "imageType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'image'"
-                }
-              }
-            },
-            "image": {
-              "image": {
-                "name": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'IconEuro.svg'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "IconEuro.svg"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Metrics.CET1 Capital"
           }
         }
       ]
@@ -571,28 +81,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "8.0D"
+                  "Value": "0.0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "8.0D"
+                  "Value": "0.0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "0.0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "0.0D"
                 }
               }
             }
@@ -681,6 +191,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cards: the CET1 ratio of the sector, the average bank and the median bank, the total capital and leverage ratios, and CET1 capital, each against the same quarter a year before.'"
                 }
               }
             }

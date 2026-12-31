@@ -82,11 +82,6 @@
           "type": "Image"
         },
         {
-          "name": "IconBarsLine.svg",
-          "path": "IconBarsLine.svg",
-          "type": "Image"
-        },
-        {
           "name": "IconCalendar.svg",
           "path": "IconCalendar.svg",
           "type": "Image"
