@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from average_templates import LARGE, LEAST, LOW, SHORT, SMALL, SPAN, TOP_RATIO, WIDTH
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "web" / "bank-capital.json"
@@ -107,6 +109,22 @@ def main() -> None:
         cet1_bn=r(w[CET1].sum() / 1000, 0), rwa_bn=r(w[TREA].sum() / 1000, 0),
         assets_bn=r(w[ASSETS].sum() / 1000, 0),
         above_aggregate=int((w.ratio > agg).sum()),
+    )
+    # Page 06's circles: how far each sits above or below the middle line in the two pictures, by
+    # etl/average_layout.py, in banks_latest order. A bank off the scale has no circle. The axis and
+    # the radii are that page's own, so the positions fit the drawing they are used in.
+    place = pd.read_csv(ROOT / "etl" / "average_layout.csv", dtype={"LEI": str})
+    place = place[place["Quarter No"] == last].set_index("LEI")
+    order = w.sort_values(TREA, ascending=False)
+    drawn = order[order.ratio <= TOP_RATIO]
+    assert set(drawn.index) == set(place.index), "average_layout.csv is out of date"
+    out["average_in_motion"] = dict(
+        axis=dict(width=WIDTH, low=LOW, span=SPAN, top=TOP_RATIO),
+        radius=dict(equal=SMALL, largest=LARGE, least=LEAST),
+        largest_band=order.loc[order.SizeBandSort == 1, "SizeBand"].iloc[0],
+        circles=[None if i not in place.index else
+                 [int(place.at[i, "Equal Y"]), int(place.at[i, "Risk Y"])] for i in order.index],
+        short_names={b: s for b, s in SHORT.items() if b in set(drawn.Bank)},
     )
     out["quality"] = {k: quality[k] for k in (
         "aggregate_rows_dropped", "breakdown_rows_dropped", "banks", "banks_in_all_three",
