@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "vRoe",
   "position": {
-    "x": 492,
+    "x": 940,
     "y": 284,
     "z": 610,
-    "width": 452,
+    "width": 476,
     "height": 300,
     "tabOrder": 610
   },

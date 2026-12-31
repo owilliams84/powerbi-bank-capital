@@ -63,6 +63,19 @@ sideways: only what counts changes. Two buttons switch between the views.
 `etl/average_preview.py` works out every figure in pandas, draws the page without Power BI and
 writes `etl/checks/verify_average.dax`: 57 checks that the model returns exactly that HTML.
 
+## Headline cards and the year-to-date trap
+
+Page 01 opens with six cards, each a quarter-end against the same quarter a year before. Page 04 shows what
+adding up year-to-date figures does to a year's profit: the four quarterly returns side by side with what was
+earned. Both are DAX measures that return HTML, like page 06.
+
+- **What they give up.** They do not sort, export or cross-filter. The tables and slicers are native.
+- The quarter-by-quarter profit chart they replaced is gone from page 04; its measure is still in the model.
+
+`etl/html_panels.py` holds the templates and the stylesheet. `etl/html_panels_preview.py` works every
+figure out again in pandas, draws the panels without Power BI and writes
+`etl/checks/verify_html_panels.dax`: 100 checks that the model returns exactly that HTML, for the slicer choices listed in the file.
+
 ## Model
 
 | Table | Grain | Rows |
@@ -85,6 +98,7 @@ python etl/average_layout.py         # page 06: where the circles sit
 python etl/build_model.py            # TMDL - partitions read data/ from this repo on GitHub
 python etl/build_report.py           # PBIR; About and How to use pages from etl/report_help.py
 python etl/average_preview.py        # page 06: check its HTML, write its DAX checks
+python etl/html_panels_preview.py    # pages 01 and 04: the same
 powershell -File etl/check_tmdl.ps1  # parse the TMDL with Desktop's own serializer
 ```
 
@@ -114,10 +128,10 @@ metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure
 description stored on it, its formula line by line, the measures it is built from and everything
 that calls it. Pick a measure and it says what else moves if that measure changes.
 
-- 66 measures, all with a written description (20 had none before this page). The
+- 68 measures, all with a written description (20 had none before this page). The
   build fails on a measure without one.
-- 59 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 59.
+- 67 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 67.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula
   in a single cell cannot scroll.
 

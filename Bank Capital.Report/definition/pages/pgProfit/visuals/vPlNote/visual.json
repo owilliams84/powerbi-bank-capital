@@ -143,7 +143,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How the quarters were taken apart",
+                    "value": "Why the quarters cannot be added",
                     "textStyle": {
                       "fontSize": "10.5pt",
                       "color": "#000000",
@@ -166,7 +166,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Each quarter's profit is the year-to-date figure less the same bank's previous quarter, within that bank's own financial year - one bank closes its year in June, and resetting everyone in January would make its numbers nonsense.",
+                    "value": "Banks report profit as a running total, so the December figure already holds the whole year. Adding the four figures counts the first quarter four times.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#3A3A3C"
@@ -188,7 +188,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where the previous quarter is missing the quarter is left blank, not guessed: the first quarter in the file, a bank's first quarter in the panel, and three banks that only report their P&L half-yearly.",
+                    "value": "The full-year figure is each bank's four-quarter figure for its own financial year. One bank closes its year in June, so it is read there, not in December.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#3A3A3C"
@@ -210,7 +210,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Full-year figures need none of that, which is why the headline uses them.",
+                    "value": "2022 has two figures, not four: the file starts in September 2022.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#3A3A3C"

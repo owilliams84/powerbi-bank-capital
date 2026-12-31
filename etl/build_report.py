@@ -23,8 +23,10 @@ import average_page
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
+import html_panels
 import milestone_html
 import milestone_icons
+import milestone_kpi
 import milestone_pbir as mp
 import report_help as rh
 
@@ -513,17 +515,15 @@ def page_capital() -> tuple[dict, list[dict]]:
     )
     v += quarter_controls("Cap")
 
-    v.append(kpi_card("vKpiCap", 24, 176, 1392, 92, 500, [
-        m("CET1 Ratio", "CET1 ratio, sector"),
-        m("CET1 Ratio, Average of Banks", "CET1, average of banks"),
-        m("CET1 Ratio, Median of Banks", "CET1, median bank"),
-        m("Total Capital Ratio", "Total capital ratio"),
-        m("Leverage Ratio", "Leverage ratio"),
-        m("CET1 Capital", "CET1 capital"),
-    ], icons=["shield-check", "bars-line", "bars", "layers", "gauge", "euro"]))
+    # Markup and measures in html_panels.py.
+    v.append(milestone_html.html(
+        "vKpiCap", 24, 176, 1392, milestone_kpi.HEIGHT, 500, html_panels.ENTITY, html_panels.CARDS_MEASURE,
+        milestone_kpi.CSS, "Cards: the CET1 ratio of the sector, the average bank and the median bank, the total capital "
+        "and leverage ratios, and CET1 capital, each against the same quarter a year before.",
+        "No bank matches these choices."))
 
     v.append(chart(
-        "vTrend", "lineChart", 24, 284, 900, 300, 600,
+        "vTrend", "lineChart", 24, 364, 900, 248, 600,
         QUARTER_AXIS,
         [m("CET1 Ratio (Constant Panel)", "Sector ratio"),
          m("CET1 Ratio, Average of Banks (Constant Panel)", "Average of banks")],
@@ -538,7 +538,7 @@ def page_capital() -> tuple[dict, list[dict]]:
     ))
 
     v.append(chart(
-        "vSize", "clusteredBarChart", 940, 284, 476, 300, 610,
+        "vSize", "clusteredBarChart", 940, 364, 476, 248, 610,
         column("Bank", "Size Band"),
         [m("CET1 Ratio", "Sector ratio"), m("CET1 Ratio, Average of Banks", "Average of banks")],
         "CET1 ratio by bank size",
@@ -551,7 +551,7 @@ def page_capital() -> tuple[dict, list[dict]]:
     ))
 
     v.append(table_visual(
-        "vCountries", 24, 600, 880, 276, 620,
+        "vCountries", 24, 628, 880, 248, 620,
         [
             column("Bank", "Country"),
             m("Banks Reporting", "Banks"),
@@ -567,7 +567,7 @@ def page_capital() -> tuple[dict, list[dict]]:
     ))
 
     v.append(note(
-        "vAvgNote", 920, 600, 496, 276, 630,
+        "vAvgNote", 920, 628, 496, 248, 630,
         "The average bank is not the sector",
         ["Average the 119 reported CET1 ratios at June 2025 and you get 22.7%. Add up the "
          "capital and the risk-weighted assets and divide once and you get 16.2%. The median "
@@ -741,34 +741,19 @@ def page_profit() -> tuple[dict, list[dict]]:
         m("Impairments FY", "Impairment charge"),
     ], icons=["euro", "trend-up", "scales", "percent", "trend-down"]))
 
-    v.append(chart(
-        "vTrap", "clusteredColumnChart", 24, 284, 452, 300, 600,
-        column("Period", "Year"),
-        [m("Profit FY", "Full-year profit"), m("Profit, YTD Figures Added", "Four YTD figures added")],
-        "Full-year profit, and what adding the quarters gives",
-        "Summing a year's four reported figures counts January four times",
-        sort=sort_by(column("Period", "Year"), "Ascending"),
-        colours=series_colour({"Metrics.Profit FY": INK_FILL,
-                               "Metrics.Profit, YTD Figures Added": BAD}),
-        show_legend=True, labels=data_labels(),
-    ))
+    # The year's reported figures piled up, beside the full year alone: html_panels.py.
+    v.append(milestone_html.html(
+        "vYtd", 24, 284, 900, 300, 600, html_panels.ENTITY, html_panels.YTD_MEASURE, html_panels.YTD_CSS,
+        "Blocks: each quarter's reported profit figure stacked up, beside the much smaller full-year figure.",
+        "No bank matches these choices."))
 
     v.append(chart(
-        "vRoe", "columnChart", 492, 284, 452, 300, 610,
+        "vRoe", "columnChart", 940, 284, 476, 300, 610,
         column("Period", "Year"), [m("Return on Equity")],
         "Return on equity by financial year",
         tooltips=[m("Profit FY", "Profit"), m("Year-End Equity", "Equity")],
         sort=sort_by(column("Period", "Year"), "Ascending"),
         colours=series_colour({"Metrics.Return on Equity": INK_FILL}), labels=data_labels(),
-    ))
-
-    v.append(chart(
-        "vQuarterly", "columnChart", 960, 284, 456, 300, 620,
-        QUARTER_AXIS, [m("Profit in Quarter (Constant Panel)", "Profit in quarter")],
-        "Profit in each quarter, de-cumulated",
-        "Q3 2022 holds one bank: for the rest, June 2022 is not in the file",
-        sort=QUARTER_SORT,
-        colours=series_colour({"Metrics.Profit in Quarter (Constant Panel)": ACCENT}),
     ))
 
     v.append(table_visual(
@@ -787,14 +772,12 @@ def page_profit() -> tuple[dict, list[dict]]:
 
     v.append(note(
         "vPlNote", 920, 600, 496, 276, 640,
-        "How the quarters were taken apart",
-        ["Each quarter's profit is the year-to-date figure less the same bank's previous "
-         "quarter, within that bank's own financial year - one bank closes its year in June, "
-         "and resetting everyone in January would make its numbers nonsense.",
-         "Where the previous quarter is missing the quarter is left blank, not guessed: the "
-         "first quarter in the file, a bank's first quarter in the panel, and three banks that "
-         "only report their P&L half-yearly.",
-         "Full-year figures need none of that, which is why the headline uses them."],
+        "Why the quarters cannot be added",
+        ["Banks report profit as a running total, so the December figure already holds the "
+         "whole year. Adding the four figures counts the first quarter four times.",
+         "The full-year figure is each bank's four-quarter figure for its own financial year. "
+         "One bank closes its year in June, so it is read there, not in December.",
+         "2022 has two figures, not four: the file starts in September 2022."],
     ))
 
     return page("pgProfit", "Profitability"), v
@@ -1016,7 +999,7 @@ def visual_titles(visuals: list[dict]) -> list[str]:
     """rh.chart_titles, for the chart types this report uses (clustered and 100% stacked charts
     are not in its list)."""
     rows = []
-    for v in visuals:
+    for v in milestone_kpi.titled(visuals, html_panels.HELP):
         if v["visual"]["visualType"] not in DATA_VISUALS:
             continue
         t = v["visual"]["visualContainerObjects"].get("title", [{}])[0].get("properties", {}).get("text", {})

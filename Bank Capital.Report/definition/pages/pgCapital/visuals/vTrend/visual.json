@@ -3,10 +3,10 @@
   "name": "vTrend",
   "position": {
     "x": 24,
-    "y": 284,
+    "y": 364,
     "z": 600,
     "width": 900,
-    "height": 300,
+    "height": 248,
     "tabOrder": 600
   },
   "visual": {

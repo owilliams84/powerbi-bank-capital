@@ -21,6 +21,7 @@ import uuid
 from pathlib import Path
 
 import average_model
+import html_panels
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -577,6 +578,8 @@ def main() -> None:
 
     # Page 06, The Average in Motion: its measures, its two buttons and where its circles sit.
     average_model.install_model(DEFN, lambda *p: tag("average", *p))
+    # The HTML panels on pages 01 and 04.
+    html_panels.install_model(DEFN, lambda *p: tag("html-panels", *p))
 
     # The Metric definitions page: descriptions for every measure, three calculated tables
     # over the model's own metadata, and the page's measure table. Last, so it sees it all.
